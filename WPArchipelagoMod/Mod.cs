@@ -146,7 +146,7 @@ namespace WPArchipelagoMod
             var a = GameObject.FindAnyObjectByType<LastWordArea>();
             a.transform.localScale = Vector2.one * 0.75f;
             Notification = GameObject.Instantiate(a, a.transform.parent);
-            Notification.transform.position = new Vector3(960, 940, 0);
+            Notification.transform.position = new Vector3(a.transform.position.x, a.transform.position.y-100, 0);
             Notification.transform.SetSiblingIndex(2);
             Notification.name = "AP Notification";
             Messages = new ConcurrentQueue<string>();
@@ -191,6 +191,7 @@ namespace WPArchipelagoMod
             aPanel.name = "Archipelago Panel";
             aPanel.transform.localPosition = new Vector3(420, -540, 0);
             aPanel.GetComponent<RectTransform>().sizeDelta = new Vector2(550, 558);
+            aPanel.AddComponent<Draggable>();
             var pTitle = GameObject.Find("Canvas - Main/Title Screen/Archipelago Panel/Label Area/Label/Title").GetComponent<TextMeshProUGUI>();
             pTitle.text = "Archipelago";
             Log("Created Archipelago Panel");
@@ -348,8 +349,11 @@ namespace WPArchipelagoMod
             stext.transform.SetParent(panel.transform, true);
             button.transform.SetParent(panel.transform, true);
             Log("Finished Creating Console");
-            panel.GetComponent<Image>().raycastTarget = text.raycastTarget = false;
+            var title = GameObject.Find("Canvas - Main/Title Screen/Archipelago Panel/Label Area");
+            title.GetComponent<Image>().raycastTarget = text.raycastTarget = false;
             panel.transform.SetParent(canvas.transform, true);
+            Destroy(panel.GetComponent<Draggable>());
+            panel.AddComponent<Draggable>();
             DontDestroyOnLoad(canvas);
             Log("Made Console Permanent");
             Console = text;
