@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "2OV8fY4EhaI=",
+  "dgSpecHash": "qT1AlLWLy5M=",
   "success": true,
-  "projectFilePath": "/home/avery/Documents/Code/WordPlayArchipelago/WPArchipelagoMod/WPArchipelagoMod.csproj",
+  "projectFilePath": "/home/avery/Documents/Code/Archipelago/WordPlayArchipelago/WPArchipelagoMod/WPArchipelagoMod.csproj",
   "expectedPackageFiles": [
     "/home/avery/.nuget/packages/archipelago.multiclient.net/6.7.1/archipelago.multiclient.net.6.7.1.nupkg.sha512"
   ],
